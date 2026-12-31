@@ -1,0 +1,7 @@
+name: Second immutable subdirectory probe
+description: Verify another action shares the same release package and tag.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo 'Synthetic second subdirectory action executed'

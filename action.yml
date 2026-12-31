@@ -1,0 +1,7 @@
+name: Immutable publication probe
+description: Synthetic fixture for an isolated registry compatibility test.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo 'Synthetic root action executed'

@@ -1,0 +1,10 @@
+name: Probe immutable subdirectory consumption
+on: workflow_dispatch
+permissions: {}
+jobs:
+  consume:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: php-fast-forward/changelog-oci-probe-20261231@v0.0.0-oci-probe.1
+      - uses: php-fast-forward/changelog-oci-probe-20261231/.github/actions/first@v0.0.0-oci-probe.1
+      - uses: php-fast-forward/changelog-oci-probe-20261231/.github/actions/second@v0.0.0-oci-probe.1

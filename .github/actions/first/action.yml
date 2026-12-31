@@ -1,0 +1,7 @@
+name: First immutable subdirectory probe
+description: Verify subdirectory consumption from the shared release package.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo 'Synthetic first subdirectory action executed'
