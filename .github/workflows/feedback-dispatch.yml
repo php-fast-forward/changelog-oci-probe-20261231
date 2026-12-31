@@ -14,7 +14,7 @@ jobs:
       pull-requests: write
       issues: read
       statuses: write
-    uses: php-fast-forward/changelog/.github/workflows/changelog-pr-status.yml@1e1252b4bff28aeefd807ea6e78a0a530df3e7e4
+    uses: php-fast-forward/changelog/.github/workflows/changelog-pr-status.yml@1a50f351b03754abbdc3dffc87f1fe4bb81224dd
     with:
       pull-request: 1
       head-sha: ${{ inputs.head-sha }}
