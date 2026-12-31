@@ -2,6 +2,8 @@ name: Probe Changelog Candidate
 on:
   workflow_dispatch:
   pull_request:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
 permissions: {}
 jobs:
   history:
@@ -31,6 +33,20 @@ jobs:
       pull-requests: read
       issues: read
     uses: php-fast-forward/changelog/.github/workflows/changelog-check.yml@5a362997a07f6a6671594a80e52c6985386c6157
+    with:
+      pull-request: ${{ github.event.pull_request.number }}
+      head-sha: ${{ github.event.pull_request.head.sha }}
+      base-sha: ${{ github.event.pull_request.base.sha }}
+      source: tags
+      resolve-pull-requests: false
+  feedback:
+    if: github.event_name == 'pull_request_target'
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      statuses: write
+    uses: php-fast-forward/changelog/.github/workflows/changelog-pr-status.yml@5a362997a07f6a6671594a80e52c6985386c6157
     with:
       pull-request: ${{ github.event.pull_request.number }}
       head-sha: ${{ github.event.pull_request.head.sha }}
