@@ -8,7 +8,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
-    uses: php-fast-forward/changelog/.github/workflows/changelog-history.yml@1e1252b4bff28aeefd807ea6e78a0a530df3e7e4
+    uses: php-fast-forward/changelog/.github/workflows/changelog-history.yml@1a50f351b03754abbdc3dffc87f1fe4bb81224dd
     with:
       operation: format
       dry-run: true
@@ -30,7 +30,7 @@ jobs:
       contents: read
       pull-requests: read
       issues: read
-    uses: php-fast-forward/changelog/.github/workflows/changelog-check.yml@1e1252b4bff28aeefd807ea6e78a0a530df3e7e4
+    uses: php-fast-forward/changelog/.github/workflows/changelog-check.yml@1a50f351b03754abbdc3dffc87f1fe4bb81224dd
     with:
       pull-request: ${{ github.event.pull_request.number }}
       head-sha: ${{ github.event.pull_request.head.sha }}
